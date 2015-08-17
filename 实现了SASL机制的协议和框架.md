@@ -4,6 +4,7 @@ SASL的主要认证机制在RFC翻译中有所提及
 主要使用的有GSS-API，DIGEST-MD5，EXTERNAL等
 下面来看看实现了SASL框架的协议和框架有哪些
 ## XMPP协议
+[XMPP介绍](http://www.cnblogs.com/hanyonglu/archive/2012/03/04/2378956.html)
 ## LDAP协议
 ## Zookeeper框架
 Zookeeper是一个分布式的网站框架，是hadoop的一个子项目，用来管理分布式系统中的小文件

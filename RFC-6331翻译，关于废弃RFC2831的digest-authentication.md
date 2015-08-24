@@ -1,11 +1,13 @@
 ##1.介绍和总览
-[RFC2831](https://tools.ietf.org/html/rfc2831)定义了如何使用HTTP中的摘要认证来作为SASL层的安全机制。它的目的既在于提高CRAM-MD5[[RFC2195]](https://tools.ietf.org/html/rfc2195)的安全性，也在于给web，email，LDAP和其他协议提供一个便捷的单独的认证机制。尽管可以认为DIGEST-MD5的安全性比CRAM-MD5高，但是许多开发者认为DIGEST-MD5额外的复杂性让它非常难以全面的实施，因此安全性就得不到保障
+[RFC2831](https://tools.ietf.org/html/rfc2831)定义了如何使用HTTP中的摘要认证来作为SASL层的安全机制。它的目的既在于提高CRAM-MD5['['RFC2195']'](https://tools.ietf.org/html/rfc2195)的安全性，也在于给web，email，LDAP和其他协议提供一个便捷的单独的认证机制。尽管可以认为DIGEST-MD5的安全性比CRAM-MD5高，但是许多开发者认为DIGEST-MD5额外的复杂性让它非常难以全面的实施，因此安全性就得不到保障
 
 一下就是DIGEST-MD5的一些不足的地方的列表
 
 __1.这个机制有太多的选项和模式__
+
 __2.使用了老版本的ABNF，老版本的ABNF允许额外折叠空白(?)，而新的版本并不使用__
 因此，这个功能被很多开发者禁止
+
 __3.DIGEST-MD5使用realm来定义一系列账户__
 一个DIGEST-MD5服务器可以支持一个或者多个域。DIGEST-MD5的文件并没有指出域的名字应该被怎样命名，更重要的是，没有指出域应该怎么进入用户接口(User Interfaces)。因此，很多DIGEST-MD5客户端有着令人困惑的UI，不允许用户输入域，也不允许用户选择一个服务器支持的域
 

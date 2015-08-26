@@ -132,4 +132,52 @@ make client-mech
 
 然后输入机制名称即可
 
+###使用回掉
 
+之前使用PLAIN机制的时候，用户名和密码是通过硬编码嵌入程序中的，不立于程序的模块化和耦合。这个时候就可以采用回掉来使得程序更具通用性。C语言可以传递函数，所以回掉的编写方法我感觉要比JAVA更简洁。回掉会根据属性要求来实现对应的回应，属性和机制的选取有关。像PLAIN机制当然最必不可少的就是用户名和密码啦
+回掉编写的例子
+```C
+     int callback (Gsasl * ctx, Gsasl_session * sctx, Gsasl_property prop)
+     {
+       char buf[BUFSIZ] = "";
+       int rc = GSASL_NO_CALLBACK;
+     
+       /* Get user info from user. */
+     
+       printf ("Callback invoked, for property %d.\n", prop);
+     
+       switch (prop)
+         {
+         case GSASL_PASSCODE:
+           printf ("Enter passcode:\n");
+           fgets (buf, sizeof (buf) - 1, stdin);
+           buf[strlen (buf) - 1] = '\0';
+     
+           gsasl_property_set (sctx, GSASL_PASSCODE, buf);
+           rc = GSASL_OK;
+           break;
+     
+         case GSASL_AUTHID:
+           printf ("Enter username:\n");
+           fgets (buf, sizeof (buf) - 1, stdin);
+           buf[strlen (buf) - 1] = '\0';
+     
+           gsasl_property_set (sctx, GSASL_AUTHID, buf);
+           rc = GSASL_OK;
+           break;
+     
+         default:
+           printf ("Unknown property!  Don't worry.\n");
+           break;
+         }
+     
+       return rc;
+     }
+```
+使用```gsasl_callback_set (ctx, callback)```的方法在上下文中嵌入回掉
+
+GSASL认证结束后记得要用 ```gsasl_done (ctx)```来清理内存空间哦
+
+###机制以及它的属性
+
+想到机制就头疼= =

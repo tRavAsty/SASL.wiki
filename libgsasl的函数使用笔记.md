@@ -300,5 +300,4 @@ OPENID20机制使得在SASL中使用OpenId成为了可能，使用把认证交�
 
 OpenID并没有被GNU SASL库实现，只要求服务器端有OpenID的实现
 
-
-
+[这里](http://www.gnu.org/software/gsasl/manual/gsasl.html#Properties)是更详细的机制和属性介绍(英文)

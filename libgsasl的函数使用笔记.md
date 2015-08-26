@@ -183,6 +183,7 @@ GSASL认证结束后记得要用 ```gsasl_done (ctx)```来清理内存空间哦
 __EXTERNAL机制__
 
 EXTERNAL机制通常被用在绑定TLS的过程中，来使得Server可以认证客户端身份
+
 ---
 服务器端要求属性：GSASL_VALIDATE_EXTERNAL回调
 客户端要求属性：GSASL_AUTHZID
@@ -190,6 +191,7 @@ EXTERNAL机制通常被用在绑定TLS的过程中，来使得Server可以认证
 __ANONYMOUS机制__
 
 ANONYMOUS机制是用来“认证”使用匿名服务的客户端的机制。代表客户打算匿名地使用这个服务
+
 ---
 服务器端要求属性：GSASL_VALIDATE_ANONYMOUS回调
 客户端要求属性：GSASL_ANONYMOUS_TOKEN(可以被服务器存入log日志)
@@ -197,6 +199,7 @@ ANONYMOUS机制是用来“认证”使用匿名服务的客户端的机制。�
 __PLAIN机制__
 
 PLAIN机制使用用户名和密码来认证客户。这里有两个用户名相关，一个是认证ID，来代表密钥的拥有者，另一个是授权ID，通常为空，来代表想要行驶的用户身份，详见[这里](https://github.com/tRavAsty/SASL/wiki/RFC4422%E7%BF%BB%E8%AF%91%EF%BC%8C%E6%9C%89%E5%85%B3SASL)。如果授权ID为空的话，表示用户代表他自己。
+
 ---
 服务器端要求属性：GSASL_VALIDATE_SIMPLE回调
 客户端要求属性：GSASL_AUTHID GSASL_PASSWORD
@@ -208,6 +211,7 @@ LOGIN机制是一个非标准的机制，类似于PLAIN机制但是没有授权I
 __CRAM-MD5机制__
 
 CRAM-MD5是被广泛使用的一种机制，传输哈希过的密码而不是明文，gnu官网上说它已经被官方废弃了，不过我并没有在RFC文档中看到废弃的消息[RFC2195](https://tools.ietf.org/html/rfc2195)，反倒是DIGEST-MD5(目的为了取代CRAM-MD5的机制)被废除了，RFC见[这里](https://tools.ietf.org/html/rfc6331)，中文部分翻译见[这里](https://github.com/tRavAsty/SASL/wiki/RFC-6331%E7%BF%BB%E8%AF%91%EF%BC%8C%E5%85%B3%E4%BA%8E%E5%BA%9F%E5%BC%83RFC2831%E7%9A%84digest-authentication)。详细的CRAM-MD5解释见[这里](https://github.com/tRavAsty/SASL/wiki/CRAM-MD5-RFC2195%E9%83%A8%E5%88%86%E7%BF%BB%E8%AF%91)
+
 ---
 服务器端要求属性：GSASL_PASSWORD回调 GSASL_AUTHID属性
 客户端要求属性：GSASL_AUTHID GSASL_PASSWORD

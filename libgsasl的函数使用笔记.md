@@ -4,7 +4,7 @@ libgsasl是GNU开发的一个C语言第三方库。它的机制种类要比JAVA�
 ###ligsasl在linux下的安装
 
 linux下的命令操作安装libgsasl
-```
+```C
      $ wget -q ftp://ftp.gnu.org/gnu/gsasl/gsasl-1.8.0.tar.gz
      $ tar xfz gsasl-1.8.0.tar.gz
      $ cd gsasl-1.8.0/
@@ -21,12 +21,12 @@ linux下的命令操作安装libgsasl
 
 __包含头文件__
 所有要用到libgsasl的程序都需要包含<gsasl.h>库，具体如下
-```
+```C
 #include <gsasl.h>
 ```
 由于C语言是面向过程的，所以定义Gsasl *ctx为gsasl认证的工作环境，环境的初始化需要用到gsasl_init (&ctx)函数，这个函数会返回一个整形常量值，用rc表示。rc会返回两种值，一个是成功的消息GSASL_OK，失败则返回GSASL_MALLOC_ERROR
 经常使用的代码片段像这样
-```
+```C
      int
      main (int argc, char *argv[])
      {
@@ -44,7 +44,7 @@ __包含头文件__
 ```
 GSASL 只是一个进程级别的环境，libgsasl提供线程级别的环境，使得开销更小。线程级别的实现就是Gsasl_session *session。这个session必须有确定的机制以及相应机制的属性，机制类别和属性会在后文提到。
 一个session的例子
-```
+```C
 void client (Gsasl *ctx)
      {
        Gsasl_session *session;
@@ -77,7 +77,7 @@ void client (Gsasl *ctx)
 客户端和服务器的认证基本上都靠```int gsasl_step64 (Gsasl_session * sctx, const char * b64input, char ** b64output)```来实现，这个函数是面向过程的，因此需要通过有具体机制的GSasl_session来判断对输入(也许是挑战，也许是应答)的处理。输出的是一个字节数组。输入和输出都需要用BASE64编码表示。这比直接传输明文有着更好的容错性。函数的返回值是一个整形常量，有两个非错结果，一个是GSASL_OK，表示认证成功，一个是GSASL_NEEDS_MORE表示需要更多信息，这通过服务器和客户端的交互来完成。如果出错，则返回错误数字(gsasl_step也可以实现类似功能)
 
 一个典型的例子如下
-```
+```C
      void client_authenticate (Gsasl_session * session)
      {//这个函数实现的是一个由服务器先发送消息的机制
        char buf[BUFSIZ] = "";

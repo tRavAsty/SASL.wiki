@@ -186,6 +186,7 @@ EXTERNAL机制通常被用在绑定TLS的过程中，来使得Server可以认证
 
 ---
 服务器端要求属性：GSASL_VALIDATE_EXTERNAL回调
+
 客户端要求属性：GSASL_AUTHZID
 
 __ANONYMOUS机制__
@@ -194,6 +195,7 @@ ANONYMOUS机制是用来“认证”使用匿名服务的客户端的机制。�
 
 ---
 服务器端要求属性：GSASL_VALIDATE_ANONYMOUS回调
+
 客户端要求属性：GSASL_ANONYMOUS_TOKEN(可以被服务器存入log日志)
 
 __PLAIN机制__
@@ -202,6 +204,7 @@ PLAIN机制使用用户名和密码来认证客户。这里有两个用户名相
 
 ---
 服务器端要求属性：GSASL_VALIDATE_SIMPLE回调
+
 客户端要求属性：GSASL_AUTHID GSASL_PASSWORD
 
 __LOGIN机制__
@@ -214,6 +217,7 @@ CRAM-MD5是被广泛使用的一种机制，传输哈希过的密码而不是明
 
 ---
 服务器端要求属性：GSASL_PASSWORD回调 GSASL_AUTHID属性
+
 客户端要求属性：GSASL_AUTHID GSASL_PASSWORD
 
 __DIGEST-MD5机制__
@@ -222,6 +226,7 @@ DIGEST-MD5使用重复的哈希计算，这种机制在MD5被破解了之后可�
 
 ---
 服务器端要求属性：GSASL_DIGEST_MD5_HASHED_PASSWORD回调 GSASL_PASSWORD回调 GSASL_QOPS回调
+
 客户端要求属性：GSASL_AUTHID GSASL_PASSWORD GSASL_SERVICE GSASL_HOSTNAME，如果设置了的话，GSASL_AUTHZID和GSASL_REALM也会被使用 GSASL_QOP回调来得到保护质量的值(quality of protection,qop)。如果没有设置这个回调，默认使用qop-auth
 
 ---
@@ -233,6 +238,7 @@ __SCRAM-SHA-1机制__
 
 ---
 服务器端要求属性：GSASL_PASSWORD回调 GSASL_SCRAM_ITER和GSASL_SCRAM_SALT属性 当GSASL_CB_TLS_UNIQUE属性被设定的时候，通道就会支持SCRAM-SHA-1-PLUS机制并且协商信道绑定
+
 客户端要求属性：GSASL_AUTHID GSASL_PASSWORD/GSASL_SCRAM_SALTED_PASSWORD 
 
 __NTLM机制__
@@ -249,6 +255,7 @@ SECUREID机制既使用授权ID也使用认证ID带着一个由硬件令牌传�
 
 ---
 服务器端要求属性：GSASL_VALIDATE_SECURID回调
+
 客户端要求属性：GSASL_AUTHID GSASL_PASSCODE GSASL_AUTHZID(可能) GSASL_PIN(可能)
 
 __GSSAPI机制__
@@ -257,6 +264,8 @@ GSSAPI允许你使用Kerberos V5。这个机制最初是为了允许任何的GSS
 
 ---
 服务器端要求属性：GSASL_SERVICE GSASL_HOSTNAME属性 GSASL_VALIDATE_GSSAPI回调
+
+
 客户端要求属性：GSASL_AUTHID GSASL_SERVICE GSASL_HOSTNAME （必须获得Kerberos的凭证）
 
 __GS2-KRB5机制__
@@ -265,6 +274,7 @@ GS2是一个SASL和GSS-API之间的协议网桥，允许任何支持相互认证
 
 ---
 服务器端要求属性：GSASL_SERVICE GSASL_HOSTNAME属性 GSASL_VALIDATE_GSSAPI回调
+
 客户端要求属性：GSASL_AUTHID GSASL_SERVICE GSASL_HOSTNAME （必须获得Kerberos的凭证）
 
 
@@ -274,6 +284,7 @@ SAML20使得在SASL中可以成功使用SAML(介是什么东东)，使用吧认�
 
 ---
 服务器端要求属性： GSASL_SAML20_REDIRECT_URL回调
+
 客户端要求属性：GSASL_AUTHID GSASL_SAML20_IDP_iDENTIFIER 属性
 
 注意到SAML本身并没有被GNU SASL库实现，客户端并不需要任何SAML的知识，但是服务器端需要调用SAML库。在examples里面有一个完整的SAML例子。gsasl命令行可以作为连接SAML20的客户端
@@ -284,6 +295,7 @@ OPENID20机制使得在SASL中使用OpenId成为了可能，使用把认证交�
 
 ---
 服务器端要求属性：GSASL_OPENID20_REDIRECT_URL属性 GSASL_VALIDATE_OPENID20回调
+
 客户端要求属性：GSASL_AUTHID(需要包含User-Supplied OpenID Identifier)
 
 OpenID并没有被GNU SASL库实现，只要求服务器端有OpenID的实现
